@@ -1,0 +1,36 @@
+# সিকিউরিটি হেডার (স্ট্যাটিক ফাইলের জন্য; /functions/_middleware.js একই হেডার সব রেসপন্সে বসায়)
+/*
+  content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://api.qrserver.com; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  strict-transport-security: max-age=31536000
+  x-content-type-options: nosniff
+  x-frame-options: DENY
+  referrer-policy: strict-origin-when-cross-origin
+  permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=()
+  cross-origin-opener-policy: same-origin
+  cross-origin-resource-policy: same-origin
+  x-permitted-cross-domain-policies: none
+  x-dns-prefetch-control: off
+
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/index.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/*.jpeg
+  Cache-Control: public, max-age=31536000, immutable
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/song.mp3
+  Cache-Control: public, max-age=31536000
+/api/*
+  Cache-Control: no-store
+/admin.js
+  Cache-Control: no-cache
+/js/*
+  Cache-Control: no-cache
+/icons-extra.css
+  Cache-Control: public, max-age=86400
